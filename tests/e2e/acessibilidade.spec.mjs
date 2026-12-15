@@ -5,7 +5,6 @@
 // pendências do docs/CHECKLIST-SEGURANCA-LGPD.md.
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, abrirMapa } from "./_base.mjs";
-test.skip(process.env.PAGINA !== "/beta/", "correções de acessibilidade ainda só na versão beta (V37)");
 
 const auditar = async (page, onde, todos) => {
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).disableRules(["meta-viewport"]).analyze();

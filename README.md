@@ -24,10 +24,10 @@ Para gerar o beta: `python3 fonte/build.py beta`. Para promover o beta a oficial
 ## Versão beta
 Mudanças grandes vão primeiro para `beta/index.html`, publicada em `/beta/` (ex.: https://romulocortez.github.io/mapa-do-calouro/beta/).
 Chaves de teste na beta: `?fps=1` mostra os quadros por segundo; `?svg=1` volta o fundo para o desenho antigo, para comparar no mesmo aparelho.
-Testes de algo que só existe na beta começam com `test.skip(process.env.PAGINA !== "/beta/", ...)`. Quando a beta é aprovada, ela substitui o `index.html` (e `beta/audio/` vai para `audio/`), e essas linhas são apagadas.
+Testes de algo que só existe na beta começam com `test.skip(process.env.PAGINA !== "/beta/", ...)`. Quando a beta é aprovada, rode `python3 fonte/build.py oficial` (gera `index.html`, `picos/` e `bomjesus/`), confira `audio/` e `fonts/` e apague essas linhas.
 
 ## Campi
-Cada campus é uma página com os mesmos códigos e dados próprios: Teresina em `index.html`, Picos em `picos/index.html`.
+Cada campus é uma página com os mesmos códigos e dados próprios: Teresina em `index.html`, Picos em `picos/index.html` e Bom Jesus em `bomjesus/index.html`. Floriano ainda aparece como "em breve".
 O mapa de Picos (prévia) foi desenhado a partir de uma imagem de satélite (escala da barra do Google) e do croqui de salas; tudo está marcado como aproximado e o GPS fica desligado até termos pontos com latitude e longitude.
 
 ## Banco de dados (Supabase)

@@ -1,7 +1,6 @@
 // Campus de Bom Jesus (V38, beta): mapa do OpenStreetMap, blocos BL-101 a BL-106, GPS com coordenadas reais
 // e o easter egg do convidado especial (Whindersson Nunes, com autorização registrada no checklist).
 import { test, expect, buscar } from "./_base.mjs";
-test.skip(process.env.PAGINA !== "/beta/", "Bom Jesus ainda só na versão beta (V38)");
 
 test("escolher Bom Jesus abre o mapa do campus e acha os blocos pela busca", async ({ page }) => {
   await page.goto("/");

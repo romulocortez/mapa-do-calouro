@@ -2,7 +2,6 @@
 // Agora os IDs de quem está perto ficam empilhados acima das cabeças: nenhum ID cobre o corpo de outra pessoa
 // nem outro ID. Pessoas e nomes inventados.
 import { test, expect, abrirMapa } from "./_base.mjs";
-test.skip(process.env.PAGINA !== "/beta/", "IDs empilhados ainda só na versão beta (V37)");
 
 const GRUPO = `(function(){
   const nomes = ["Ana Teste", "Beto Exemplo", "Cris Fictícia", "Duda Inventada", "Enzo Modelo"];

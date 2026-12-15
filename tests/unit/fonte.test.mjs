@@ -21,6 +21,17 @@ test("fonte/build.py remonta o beta igualzinho ao que está publicado", () => {
   }
 });
 
+test("o site oficial também é exatamente o que fonte/build.py oficial monta", () => {
+  const tmp = mkdtempSync(join(tmpdir(), "mapa-"));
+  execFileSync("python3", [join(RAIZ, "fonte", "build.py"), "oficial"], { env: { ...process.env, MAPA_DESTINO: tmp }, stdio: "pipe" });
+  const campi = JSON.parse(readFileSync(join(RAIZ, "fonte", "campi.json"), "utf8")).filter(c => c.pasta !== null);
+  for (const c of campi){
+    const montado = readFileSync(join(tmp, c.pasta, "index.html"), "utf8");
+    const publicado = readFileSync(join(RAIZ, c.pasta, "index.html"), "utf8");
+    assert.ok(montado === publicado, `${c.pasta}index.html não bate com fonte/: o oficial só muda ao promover o beta (python3 fonte/build.py oficial)`);
+  }
+});
+
 test("cada campus ativo tem todos os arquivos de dados", () => {
   const campi = JSON.parse(readFileSync(join(RAIZ, "fonte", "campi.json"), "utf8")).filter(c => c.pasta !== null);
   for (const c of campi) for (const n of ["geo", "osm", "named", "indoor", "campus"])

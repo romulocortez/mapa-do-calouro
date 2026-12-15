@@ -1,7 +1,6 @@
 import { test, expect, abrirMapa, buscar } from "./_base.mjs";
 
 // Salas do CCE pelo mapeamento de 2025, posicionadas pela planta baixa geral do campus (DWG). Só na beta por enquanto.
-test.skip(process.env.PAGINA !== "/beta/", "CCE detalhado ainda só na versão beta");
 
 test("buscar a sala 438 do CCE mostra a capacidade e a planta do prédio", async ({ page }) => {
   await abrirMapa(page);
