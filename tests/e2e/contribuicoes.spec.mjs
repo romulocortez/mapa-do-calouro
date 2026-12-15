@@ -1,4 +1,4 @@
-import { test, expect, abrirMapa, FIXTURES } from "./_base.mjs";
+import { test, expect, abrirMapa, FIXTURES, aba } from "./_base.mjs";
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript({ path: FIXTURES + "mock-banco.js" });
@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 
 test("a coordenação aprova uma contribuição e ela passa a valer XP", async ({ page }) => {
   await abrirMapa(page);
-  await page.locator("#tab-carto").click();
+  await aba(page, "carto");
   await page.locator("#contribList button", { hasText: "Aprovar" }).first().click();
   await page.waitForTimeout(600);
   const contrib = await page.evaluate(() => window.__store["moderacao/estado"].contrib);
@@ -16,6 +16,6 @@ test("a coordenação aprova uma contribuição e ela passa a valer XP", async (
 
 test("quem teve contribuição aprovada ganha a conquista Primeiro traço", async ({ page }) => {
   await abrirMapa(page);
-  await page.locator("#tab-pass").click();
+  await aba(page, "pass");
   await expect(page.locator("#sealsMap .stamp.got", { hasText: "Primeiro traço" })).toHaveCount(1);
 });

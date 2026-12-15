@@ -1,9 +1,9 @@
-import { test, expect, abrirMapa, buscar } from "./_base.mjs";
+import { test, expect, abrirMapa, buscar, aba } from "./_base.mjs";
 
 
 test("a aba de melhorias do mapa se chama Contribua", async ({ page }) => {
   await abrirMapa(page);
-  await expect(page.locator("#tab-report")).toHaveText("Contribua");
+  await expect(page.locator("#tab-report")).toContainText("Contribua");
 });
 
 test("a letra manuscrita não usa a IM Fell (o J dela parece F: 'Furo solenemente')", async ({ page }) => {
@@ -16,7 +16,7 @@ test("a letra manuscrita não usa a IM Fell (o J dela parece F: 'Furo solenement
 
 test("o nome das pessoas aparece sobre o pergaminho desenhado (imagem)", async ({ page }) => {
   await abrirMapa(page);
-  await page.locator("#tab-gente").click(); await page.locator("#demoBtn").click();
+  await aba(page, "gente"); await page.locator("#demoBtn").click();
   await page.waitForTimeout(1200);
   for (let i = 0; i < 3; i++){ await page.evaluate(() => document.getElementById("zin").click()); await page.waitForTimeout(250); }
   await expect.poll(() => page.locator("#people .pp use.scroll-img, #people .pp image").count()).toBeGreaterThan(0);

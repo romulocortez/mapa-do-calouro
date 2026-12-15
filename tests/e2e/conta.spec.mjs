@@ -1,11 +1,11 @@
-import { test, expect, abrirMapa, FIXTURES } from "./_base.mjs";
+import { test, expect, abrirMapa, FIXTURES, aba } from "./_base.mjs";
 
 // Login só quando precisa (Supabase). Só na beta por enquanto.
 test.skip(process.env.PAGINA !== "/beta/", "login ainda não lançado: só no beta");
 
 const chamadas = page => page.evaluate(() => window.__supaChamadas || []);
 async function aparecer(page){
-  await page.locator("#tab-eu").click();
+  await aba(page, "eu");
   await page.locator("#f-name").fill("Teste Calouro");
   await page.locator("#goVisible").click();
 }
@@ -72,7 +72,7 @@ test("entrar: termo → e-mail @ufpi.edu.br → código; o aceite é gravado e a
 test("apagar meus dados: pede confirmação, apaga as fotos, a conta e sai", async ({ page }) => {
   await page.addInitScript({ path: FIXTURES + "mock-supabase.js" });
   await abrirMapa(page);
-  await page.locator("#tab-eu").click();
+  await aba(page, "eu");
   await page.locator("#contaAcoes button", { hasText: "Entrar" }).click();
   await page.locator('input[name="idade"][value="18"]').check(); await page.locator("#termoOk").check();
   await page.locator("#termoContinuar").click();
@@ -95,7 +95,7 @@ test("a biblioteca do Supabase vem do próprio site e só carrega quando a pesso
   const scripts = []; page.on("request", r => { if (r.resourceType() === "script") scripts.push(r.url()); });
   await abrirMapa(page);
   expect(scripts.some(u => u.includes("supabase"))).toBe(false);
-  await page.locator("#tab-eu").click();
+  await aba(page, "eu");
   await page.locator("#contaAcoes button", { hasText: "Entrar" }).click();
   await page.locator('input[name="idade"][value="18"]').check(); await page.locator("#termoOk").check();
   await page.locator("#termoContinuar").click();

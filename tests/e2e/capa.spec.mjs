@@ -12,7 +12,9 @@ test("a interface do mapa só aparece depois do juramento", async ({ page }) => 
     expect(await page.locator("#panel").evaluate(e => getComputedStyle(e).visibility)).toBe("hidden");
     await page.locator('#campusList button[data-campus="teresina"]').click();
   }
-  expect(await page.locator("#panel").evaluate(e => getComputedStyle(e).visibility)).toBe("visible");
+  // V39: no celular o painel fica fechado e o que aparece é a barra de abas
+  const ui = (await page.locator("#navbar").count()) ? "#navbar" : "#panel";
+  expect(await page.locator(ui).evaluate(e => getComputedStyle(e).visibility)).toBe("visible");
 });
 
 test("a capa continua legível com o celular no modo escuro", async ({ page }) => {

@@ -24,10 +24,10 @@ test("pinça no meio do mapa aproxima o mapa e nunca a página", async ({ page, 
 test("pinça com um dedo sobre a barra do topo também aproxima o mapa, sem zoom da página", async ({ page, isMobile }) => {
   test.skip(!isMobile, "pinça é de tela de toque");
   await abrirMapa(page);
-  const topo = await page.locator("#topbar").boundingBox();
+  const topo = await page.locator((await page.locator("#topsearch").count()) ? "#topsearch" : "#topbar").boundingBox();   // V39: no lugar da barra do topo fica a busca
   const w0 = await larguraVisao(page);
   const cdp = await page.context().newCDPSession(page);
-  const y1 = topo.y + topo.height/2, y2 = topo.y + topo.height + 60;
+  const busca = await page.locator("#topsearch").count(), y1 = busca ? topo.y + topo.height + 12 : topo.y + topo.height/2, y2 = y1 + (busca ? 50 : topo.height/2 + 60);   // V39: logo abaixo da busca
   await cdp.send("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: [{x: 200, y: y1, id: 0}, {x: 200, y: y2, id: 1}]});
   for (let i = 1; i <= 12; i++){ await cdp.send("Input.dispatchTouchEvent", {type: "touchMove", touchPoints: [{x: 200, y: y1, id: 0}, {x: 200, y: y2 + i*15, id: 1}]}); await page.waitForTimeout(16); }
   await cdp.send("Input.dispatchTouchEvent", {type: "touchEnd", touchPoints: []});
@@ -54,7 +54,7 @@ test("no computador a rodinha do mouse aproxima e afasta o mapa no ponto do pont
   const w1 = await larguraVisao(page);
   expect(w1).toBeLessThan(w0 * 0.7);
   // sobre o cartão do título (canto do mapa) a rodinha também move o zoom do mapa
-  const tc = await page.locator(".title-card").boundingBox();
+  const tc = await page.locator((await page.locator("#topsearch").count()) ? ".ts-help" : ".title-card").boundingBox();   // V39: o cartão do título deu lugar à busca
   await page.mouse.move(tc.x + 20, tc.y + 10);
   for (let i = 0; i < 4; i++){ await page.mouse.wheel(0, 120); await page.waitForTimeout(40); }
   await page.waitForTimeout(400);

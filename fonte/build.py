@@ -79,3 +79,9 @@ if __name__ == "__main__":
     destino = os.environ.get("MAPA_DESTINO", destino)   # os testes montam numa pasta temporária
     ids = sys.argv[2:] or [x["id"] for x in json.loads(ler(AQUI, "campi.json")) if x["pasta"] is not None]
     for i in ids: montar(i, destino)
+    if alvo == "oficial" and destino == RAIZ:
+        # registra a impressão digital do oficial: ele só muda quando o beta é promovido (teste em tests/unit/fonte.test.mjs)
+        import hashlib
+        campi = json.loads(ler(AQUI, "campi.json"))
+        dig = {x["pasta"] + "index.html": hashlib.sha256(open(os.path.join(RAIZ, x["pasta"], "index.html"), "rb").read()).hexdigest() for x in campi if x["pasta"] is not None}
+        open(os.path.join(AQUI, "oficial.sha256.json"), "w", encoding="utf-8").write(json.dumps(dig, indent=1) + "\n")

@@ -1,7 +1,7 @@
 // Regressão: quando várias pessoas andam juntas, o ID (pergaminho com o nome) de uma cobria quem estava atrás.
 // Agora os IDs de quem está perto ficam empilhados acima das cabeças: nenhum ID cobre o corpo de outra pessoa
 // nem outro ID. Pessoas e nomes inventados.
-import { test, expect, abrirMapa } from "./_base.mjs";
+import { test, expect, abrirMapa, aba } from "./_base.mjs";
 
 const GRUPO = `(function(){
   const nomes = ["Ana Teste", "Beto Exemplo", "Cris Fictícia", "Duda Inventada", "Enzo Modelo"];
@@ -22,7 +22,7 @@ test("IDs de pessoas juntas ficam empilhados e não escondem ninguém", async ({
   await page.addInitScript(GRUPO);
   await abrirMapa(page);
   for (let i = 0; i < 6; i++){ await page.evaluate(() => document.getElementById("zin").click()); await page.waitForTimeout(200); }
-  await page.locator("#tab-gente").click();
+  await aba(page, "gente");
   await page.locator("#peopleList li button", { hasText: "Cris Fictícia" }).click();
   await page.waitForTimeout(1200);
   if (process.env.FOTO) await page.screenshot({ path: process.env.FOTO });

@@ -5,6 +5,8 @@ export const FIXTURES = fileURLToPath(new URL("../fixtures/", import.meta.url));
 export const test = base.extend({
   page: async ({ page }, use) => {
     await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    // o guia de primeira vez e o pedido de localização (V39) têm testes próprios; nos demais já foram vistos
+    await page.addInitScript(() => { try { if (!sessionStorage.getItem("mdc.testeGuia")){ localStorage.setItem("mdc.guia", "true"); localStorage.setItem("mdc.pediuLocal", "true"); } } catch {} });
     const erros = []; page.on("pageerror", e => erros.push(String(e)));
     // PAGINA=/beta/ roda os mesmos testes na versão beta (o padrão é o site principal, "/")
     const PAG = process.env.PAGINA || "/", ir = page.goto.bind(page);
@@ -27,4 +29,11 @@ export async function buscar(page, termo, contem){
   await page.locator("#q").fill(termo);
   const r = page.locator("#results button", { hasText: contem || termo }).first();
   await r.click(); await page.waitForTimeout(900);
+}
+
+// V39: Pessoas e Passaporte ficam na barra de baixo; Eu, Lugares, Ajuda, Contribua e Coordenação dentro de "Mais"
+export async function aba(page, nome){
+  const b = page.locator("#tab-" + nome);
+  if (!(await b.isVisible())) await page.locator("#tab-mais").click();
+  await b.click();
 }

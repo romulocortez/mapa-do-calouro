@@ -1,4 +1,4 @@
-import { test, expect, abrirMapa, buscar } from "./_base.mjs";
+import { test, expect, abrirMapa, buscar, aba } from "./_base.mjs";
 
 
 const larguraID = page => page.evaluate(() => { const g = document.querySelector("#people .pp.sel:not(.empilhado) .bn"); return g ? g.getBoundingClientRect().width : 0; });
@@ -7,7 +7,7 @@ const tamanhoID = k => Math.min(2.4, Math.max(0.5, 0.8 / k));   // regra de tama
 
 test("o pergaminho com o nome (ID) cresce com o zoom e encolhe ao afastar, como o nome das salas", async ({ page }) => {
   await abrirMapa(page);
-  await page.locator("#tab-gente").click(); await page.locator("#demoBtn").click();
+  await aba(page, "gente"); await page.locator("#demoBtn").click();
   await page.waitForTimeout(1500);
   // escolhe alguém que esteja sozinho: quem está em grupo vira balão e, de perto, entra numa pilha de IDs
   // (V37), onde o ID tem tamanho fixo
@@ -32,7 +32,7 @@ test("a legenda 'N pessoas' dos grupos tem contraste com o fundo, no claro e no 
   for (const tema of ["light", "dark"]){
     await page.emulateMedia({ colorScheme: tema });
     await abrirMapa(page);
-    await page.locator("#tab-gente").click(); await page.locator("#demoBtn").click();
+    await aba(page, "gente"); await page.locator("#demoBtn").click();
     await page.waitForTimeout(1500);
     const r = await page.evaluate(() => {
       const c = document.querySelector("#clusters .cluster-pin .cap"); if (!c) return null;

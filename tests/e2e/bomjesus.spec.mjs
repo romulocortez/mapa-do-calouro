@@ -1,6 +1,6 @@
 // Campus de Bom Jesus (V38, beta): mapa do OpenStreetMap, blocos BL-101 a BL-106, GPS com coordenadas reais
 // e o easter egg do convidado especial (Whindersson Nunes, com autorização registrada no checklist).
-import { test, expect, buscar } from "./_base.mjs";
+import { test, expect, buscar, aba } from "./_base.mjs";
 
 test("escolher Bom Jesus abre o mapa do campus e acha os blocos pela busca", async ({ page }) => {
   await page.goto("/");
@@ -41,7 +41,7 @@ test.describe("GPS", () => {
   test.use({ geolocation: { latitude: -9.084339425, longitude: -44.327948475, accuracy: 5 }, permissions: ["geolocation"] });
   test("em Bom Jesus o GPS funciona e põe a pessoa no lugar certo (no RU)", async ({ page }) => {
     await page.goto("/bomjesus/?abrir=1");
-    await page.locator("#tab-eu").click();
+    await aba(page, "eu");
     await page.locator("#gpsStart").click();
     await expect(page.locator("#gpsStatus")).not.toContainText("não foi calibrada");
     await expect.poll(async () => page.locator(".gps-mark").getAttribute("transform"), { timeout: 10000 }).toMatch(/translate/);

@@ -1,4 +1,4 @@
-import { test, expect, abrirMapa } from "./_base.mjs";
+import { test, expect, abrirMapa, aba } from "./_base.mjs";
 
 // Easter egg do exemplo: um professor de Engenharia Mecânica que vai e volta entre a sala dos professores
 // do Bloco 02 e o LAMEC (Centro Integrado IV). Pela regra 15 do projeto, o teste não escreve o nome real:
@@ -15,7 +15,7 @@ async function verProfessor(page){
 
 test("o exemplo tem um professor sem '(exemplo)' no nome e com botas amarelas", async ({ page }) => {
   await abrirMapa(page);
-  await page.locator("#tab-gente").click(); await page.locator("#demoBtn").click();
+  await aba(page, "gente"); await page.locator("#demoBtn").click();
   await page.waitForTimeout(1200);
   const item = page.locator("#peopleList li", { hasText: "PROFESSOR" });
   await expect(item).toHaveCount(1);
@@ -37,7 +37,7 @@ test("o exemplo tem um professor sem '(exemplo)' no nome e com botas amarelas", 
 
 test("o professor anda entre a sala dos professores do Bloco 02 e o LAMEC, pelo caminho", async ({ page }) => {
   await abrirMapa(page);
-  await page.locator("#tab-gente").click(); await page.locator("#demoBtn").click();
+  await aba(page, "gente"); await page.locator("#demoBtn").click();
   await page.waitForTimeout(800); await verProfessor(page);
   const pos = () => page.evaluate(() => {
     const t = document.querySelector("#people .pp.professor")?.getAttribute("transform") || "";
@@ -53,7 +53,7 @@ test("o professor anda entre a sala dos professores do Bloco 02 e o LAMEC, pelo 
 
 test("o professor já está no mapa sem tocar em 'Ver um exemplo' e não conta como pessoa online", async ({ page }) => {
   await abrirMapa(page);
-  await page.locator("#tab-gente").click();
+  await aba(page, "gente");
   await expect(page.locator("#peopleList li", { hasText: "PROFESSOR" })).toHaveCount(1);
   await expect(page.locator("#peopleList li", { hasText: "(exemplo)" })).toHaveCount(0);
   await expect(page.locator("#peopleCount")).toHaveText("");

@@ -26,7 +26,8 @@ test("o botão de som silencia e a escolha é lembrada ao voltar", async ({ page
   await abrirMapa(page);
   const bt = page.locator("#zsom");
   await expect(bt).toHaveAttribute("aria-pressed", "true");
-  await bt.click();
+  if (await bt.isVisible()) await bt.click();
+  else { await page.locator("#tab-mais").click(); await page.locator("#maisSom").click(); await expect(page.locator("#maisSomTxt")).toHaveText("desligada"); }   // V39: no celular o som fica em Mais
   await expect(bt).toHaveAttribute("aria-pressed", "false");
   expect((await estado(page)).pausada).toBe(true);
   await page.reload(); await page.locator("#openMap").click(); await page.waitForTimeout(500);

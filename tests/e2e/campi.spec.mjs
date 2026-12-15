@@ -1,4 +1,4 @@
-import { test, expect, buscar } from "./_base.mjs";
+import { test, expect, buscar, aba } from "./_base.mjs";
 
 // Escolha do campus depois do juramento e o mapa de Picos (prévia).
 
@@ -32,14 +32,14 @@ test("escolher Picos abre o mapa de Picos já aberto, com as salas do croqui", a
 
 test("em Picos o GPS avisa que ainda não foi calibrado (não mostra posição errada)", async ({ page }) => {
   await page.goto("/picos/?abrir=1");
-  await page.locator("#tab-eu").click();
+  await aba(page, "eu");
   await page.locator("#gpsStart").click();
   await expect(page.locator(".gps-status").first()).toContainText("ainda não foi calibrada");
 });
 
 test("trocar de campus volta para a escolha e lembra o último campus", async ({ page }) => {
   await page.goto("/picos/?abrir=1");
-  await page.locator("#tab-lugares").click();
+  await aba(page, "lugares");
   await page.locator("#trocaCampus").click();
   await expect(page.locator("#campusPick")).toBeVisible();
   await expect(page.locator('#campusList button[data-campus="picos"]')).toHaveClass(/ultimo/);

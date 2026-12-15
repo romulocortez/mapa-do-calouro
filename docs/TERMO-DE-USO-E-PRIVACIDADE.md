@@ -1,6 +1,6 @@
 # Termo de uso e privacidade do Mapa do Calouro
 
-Versão de 07/11/2026. Prévia para revisão do encarregado de dados (DPO) da UFPI antes do uso com contas.
+Versão de 15/12/2026. Prévia para revisão do encarregado de dados (DPO) da UFPI antes do uso com contas.
 
 ## Quem é responsável pelos seus dados
 A controladora dos dados é a Universidade Federal do Piauí (UFPI). O Mapa do Calouro é coordenado no Departamento de Engenharia Mecânica do Centro de Tecnologia (CT/UFPI).
@@ -41,7 +41,7 @@ A sua localização (ela passa ao vivo para quem está com o mapa aberto e some 
 - O dono do banco de dados vê a lista de e-mails das contas; os demais dados ficam protegidos por regras de acesso, e as conversas, cifradas.
 
 ## O que fica no seu aparelho
-O mapa guarda no seu próprio navegador só o que serve a você: o campus escolhido, se a música está ligada, o apelido e o curso que você preencheu, as pessoas que você bloqueou, os seus envios de contribuição e o ajuste de calibração do GPS. Com conta, guarda também a sessão de login, para você não precisar entrar de novo. Isso não sai do aparelho e você apaga quando limpar os dados do navegador.
+O mapa guarda no seu próprio navegador só o que serve a você: o campus escolhido, se a música está ligada, o apelido e o curso que você preencheu, as pessoas que você bloqueou, os seus envios de contribuição o ajuste de calibração do GPS e se você já viu o guia de primeira vez. Com conta, guarda também a sessão de login, para você não precisar entrar de novo. Isso não sai do aparelho e você apaga quando limpar os dados do navegador.
 Não usamos cookies de propaganda, Google Analytics nem nenhum outro rastreador. As fontes, as imagens e as músicas vêm do próprio site, sem passar por outras empresas.
 
 ## Onde ficam os dados

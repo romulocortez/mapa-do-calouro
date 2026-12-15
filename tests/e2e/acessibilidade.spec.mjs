@@ -4,7 +4,7 @@
 // coordenador) para a pinça aproximar o mapa; a alternativa acessível (aumentar o texto dentro do app) está nas
 // pendências do docs/CHECKLIST-SEGURANCA-LGPD.md.
 import AxeBuilder from "@axe-core/playwright";
-import { test, expect, abrirMapa } from "./_base.mjs";
+import { test, expect, abrirMapa, aba } from "./_base.mjs";
 
 const auditar = async (page, onde, todos) => {
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).disableRules(["meta-viewport"]).analyze();
@@ -26,9 +26,9 @@ test("mapa e abas sem problemas graves de acessibilidade", async ({ page }) => {
   await abrirMapa(page);
   const todos = [];
   await auditar(page, "mapa", todos);
-  for (const aba of ["eu", "ajuda", "pass", "gente", "lugares", "report"]){
-    const b = page.locator(`#tab-${aba}`);
-    if (await b.count() && await b.isVisible()){ await b.click(); await page.waitForTimeout(400); await auditar(page, `aba ${aba}`, todos); }
+  for (const nome of ["mais", "eu", "ajuda", "pass", "gente", "lugares", "report"]){
+    if (!(await page.locator(`#tab-${nome}`).count())) continue;
+    await aba(page, nome); await page.waitForTimeout(400); await auditar(page, `aba ${nome}`, todos);
   }
   expect(todos, "problemas de acessibilidade").toEqual([]);
 });
@@ -38,9 +38,9 @@ test.describe("modo escuro", () => {
   test("abas sem problemas graves de acessibilidade no modo escuro", async ({ page }) => {
     await abrirMapa(page);
     const todos = [];
-    for (const aba of ["eu", "ajuda", "pass", "gente", "lugares", "report"]){
-      const b = page.locator(`#tab-${aba}`);
-      if (await b.count() && await b.isVisible()){ await b.click(); await page.waitForTimeout(400); await auditar(page, `escuro, aba ${aba}`, todos); }
+    for (const nome of ["mais", "eu", "ajuda", "pass", "gente", "lugares", "report"]){
+      if (!(await page.locator(`#tab-${nome}`).count())) continue;
+      await aba(page, nome); await page.waitForTimeout(400); await auditar(page, `escuro, aba ${nome}`, todos);
     }
     expect(todos, "problemas de acessibilidade no modo escuro").toEqual([]);
   });

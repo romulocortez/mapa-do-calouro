@@ -1,4 +1,4 @@
-import { test, expect, abrirMapa, larguraVisao } from "./_base.mjs";
+import { test, expect, abrirMapa, larguraVisao, aba } from "./_base.mjs";
 
 // Os toques são disparados dentro da própria página, com intervalos controlados (80 ms entre toques),
 // para o teste não depender da velocidade da máquina que roda os testes.
@@ -25,6 +25,7 @@ test("dois toques aproximam e três toques afastam", async ({ page, isMobile }) 
 
 test("os botões + e − mudam o zoom", async ({ page }) => {
   await abrirMapa(page);
+  test.skip(!(await page.locator("#zin").isVisible()), "V39: no celular o zoom é pela pinça e por toques; + e − só no computador");
   const w0 = await larguraVisao(page);
   await page.locator("#zin").click();
   await expect.poll(() => larguraVisao(page), { timeout: 4000 }).toBeLessThan(w0);
@@ -36,7 +37,7 @@ test("o mapa nunca rola por dentro (os botões de zoom ficam no lugar depois de 
   await abrirMapa(page);
   const antes = await page.locator(".ctrls").boundingBox();
   // com a aba de baixo aberta, o botão fica coberto; foco ou "rolar até o elemento" não podem deslocar o mapa
-  await page.locator("#tab-gente").click(); await page.waitForTimeout(300);
+  await aba(page, "gente"); await page.waitForTimeout(300);
   // é o que o navegador faz ao rolar até um botão coberto pela aba (aconteceu ao tocar no zoom com a aba aberta)
   await page.evaluate(() => { document.getElementById("stage").scrollTo(195, 420); });
   await page.waitForTimeout(100);

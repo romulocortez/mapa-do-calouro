@@ -1,8 +1,8 @@
-import { test, expect, abrirMapa } from "./_base.mjs";
+import { test, expect, abrirMapa, aba } from "./_base.mjs";
 
 test("o exemplo mostra 20 pessoas andando e grupos viram balões quando o mapa está afastado", async ({ page }) => {
   await abrirMapa(page);
-  await page.locator("#tab-gente").click();
+  await aba(page, "gente");
   await page.locator("#demoBtn").click();
   await page.waitForTimeout(2500);
   // 20 pessoas marcadas como exemplo (o professor do easter egg não leva a marca)
@@ -12,7 +12,7 @@ test("o exemplo mostra 20 pessoas andando e grupos viram balões quando o mapa e
 
 test("as pessoas do exemplo andam sobre os caminhos (não ficam paradas)", async ({ page }) => {
   await abrirMapa(page);
-  await page.locator("#tab-gente").click();
+  await aba(page, "gente");
   await page.locator("#demoBtn").click();
   for (let i = 0; i < 4; i++){ await page.evaluate(() => document.getElementById("zin").click()); await page.waitForTimeout(250); }
   const marcadores = () => page.evaluate(() => [...document.querySelectorAll("#people .pp")].map(g => g.getAttribute("transform")).join("|"));
@@ -24,7 +24,7 @@ test("as pessoas do exemplo andam sobre os caminhos (não ficam paradas)", async
 test("pessoa tocada fica no centro da parte visível do mapa, acima da aba de baixo", async ({ page, isMobile }) => {
   test.skip(!isMobile, "a aba de baixo só cobre o mapa no celular");
   await abrirMapa(page);
-  await page.locator("#tab-gente").click(); await page.locator("#demoBtn").click();
+  await aba(page, "gente"); await page.locator("#demoBtn").click();
   await page.waitForTimeout(1500);
   await page.locator("#peopleList li button").nth(3).click();
   await page.waitForTimeout(900);
