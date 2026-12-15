@@ -5,9 +5,12 @@
 # Obs.: o GitHub desliga tarefas agendadas depois de 60 dias sem nenhum commit no repositório;
 # se isso acontecer, reative em Actions → "Manter o banco ativo" → Enable workflow.
 name: Manter o banco ativo
+# PAUSADO desde 15/12/2026: o site foi lançado sem banco (não guarda dado de ninguém) e o secret
+# SUPABASE_DB_URL ainda não existe, então a tarefa só falhava. Para religar quando o banco entrar (etapa 2),
+# volte as duas linhas abaixo:
+#  schedule:
+#    - cron: "17 9 */3 * *"   # 06:17 em Teresina, a cada 3 dias
 on:
-  schedule:
-    - cron: "17 9 */3 * *"   # 06:17 em Teresina, a cada 3 dias
   workflow_dispatch:
 permissions:
   contents: read
