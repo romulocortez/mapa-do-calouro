@@ -2,9 +2,9 @@
 """Monta as páginas do Mapa do Calouro a partir de fonte/.
 
 Uso:
-  python3 fonte/build.py beta        -> beta/index.html e beta/<campus>/index.html
-  python3 fonte/build.py oficial     -> index.html e <campus>/index.html (só ao promover o beta)
-  python3 fonte/build.py beta teresina   (só um campus)
+  python3 fonte/build.py            -> index.html e <campus>/index.html (o site no ar)
+  python3 fonte/build.py oficial teresina   (só um campus)
+  (desde 15/12/2026 não há mais versão beta: as mudanças vão direto para o site, com npm test passando)
 
 Arquivos:
   fonte/modelo.html            página com o código (CSS, HTML e JavaScript) e marcadores __GEO__, __CAMPUS__ etc.
@@ -74,14 +74,8 @@ def montar(campus_id, destino_raiz):
     print("ok", os.path.relpath(saida, RAIZ))
 
 if __name__ == "__main__":
-    alvo = sys.argv[1] if len(sys.argv) > 1 else "beta"
+    alvo = sys.argv[1] if len(sys.argv) > 1 else "oficial"
     destino = {"beta": os.path.join(RAIZ, "beta"), "oficial": RAIZ}[alvo]
     destino = os.environ.get("MAPA_DESTINO", destino)   # os testes montam numa pasta temporária
     ids = sys.argv[2:] or [x["id"] for x in json.loads(ler(AQUI, "campi.json")) if x["pasta"] is not None]
     for i in ids: montar(i, destino)
-    if alvo == "oficial" and destino == RAIZ:
-        # registra a impressão digital do oficial: ele só muda quando o beta é promovido (teste em tests/unit/fonte.test.mjs)
-        import hashlib
-        campi = json.loads(ler(AQUI, "campi.json"))
-        dig = {x["pasta"] + "index.html": hashlib.sha256(open(os.path.join(RAIZ, x["pasta"], "index.html"), "rb").read()).hexdigest() for x in campi if x["pasta"] is not None}
-        open(os.path.join(AQUI, "oficial.sha256.json"), "w", encoding="utf-8").write(json.dumps(dig, indent=1) + "\n")

@@ -1,7 +1,6 @@
 import { test, expect, abrirMapa, FIXTURES, aba } from "./_base.mjs";
 
 // Login só quando precisa (Supabase). Só na beta por enquanto.
-test.skip(process.env.PAGINA !== "/beta/", "login ainda não lançado: só no beta");
 
 const chamadas = page => page.evaluate(() => window.__supaChamadas || []);
 async function aparecer(page){

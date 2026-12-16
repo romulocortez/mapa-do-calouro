@@ -24,7 +24,6 @@ test("as 30 salas numeradas e o auditório do CCE estão no mapa", async ({ page
 // escondendo as salas 356 a 362 e 471 a 475 atrás de uma figura lisa.
 for (const [sala, andar] of [["357", "1º andar"], ["471", "Térreo"]]){
   test(`a sala ${sala} do Anexo CCE/CCHL aparece por cima, sem nada cobrindo (${andar})`, async ({ page }) => {
-    test.skip(process.env.PAGINA !== "/beta/", "correção na beta V39; o oficial recebe ao promover");
     await abrirMapa(page);
     await buscar(page, sala, "Sala " + sala);
     if (await page.locator("#tab-mapa").count()) await page.locator("#tab-mapa").click();

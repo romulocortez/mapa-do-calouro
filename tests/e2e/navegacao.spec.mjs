@@ -1,7 +1,6 @@
 // V39 (beta): guia de primeira vez, pedido de localização em duas etapas, barra de abas embaixo,
 // busca no topo e "Como chegar".
 import { test, expect, abrirMapa, buscar } from "./_base.mjs";
-test.skip(process.env.PAGINA !== "/beta/", "nova navegação ainda só na versão beta (V39)");
 
 // limpa a memória do guia só no primeiro carregamento (o script roda de novo a cada reload)
 const primeiraVez = page => page.addInitScript(() => { try { if (sessionStorage.getItem("mdc.testeGuia")) return; sessionStorage.setItem("mdc.testeGuia", "1"); localStorage.removeItem("mdc.guia"); localStorage.removeItem("mdc.pediuLocal"); } catch {} });

@@ -14,17 +14,16 @@ O site é um único arquivo: `index.html`. O resto da pasta são os testes autom
 | `.github/workflows/testes.yml` | Faz o GitHub rodar todos os testes sozinho a cada atualização. |
 
 ## Como o site é montado
-As páginas (`index.html`, `beta/index.html`, `picos/index.html`…) são geradas a partir da pasta `fonte/`:
+As páginas (`index.html`, `picos/index.html`, `bomjesus/index.html`) são geradas a partir da pasta `fonte/`:
 - `fonte/modelo.html`: o código da página (estilos, HTML e JavaScript);
 - `fonte/campi/<campus>/`: os dados de cada campus (prédios, caminhos, nomes, salas e configuração);
 - `fonte/campi.json`: os campi da tela de escolha.
 
-Para gerar o beta: `python3 fonte/build.py beta`. Para promover o beta a oficial: `python3 fonte/build.py oficial`.
+Para gerar o site: `python3 fonte/build.py`. Depois rode `npm test`; com tudo passando, é só enviar para o GitHub.
 
-## Versão beta
-Mudanças grandes vão primeiro para `beta/index.html`, publicada em `/beta/` (ex.: https://romulocortez.github.io/mapa-do-calouro/beta/).
-Chaves de teste na beta: `?fps=1` mostra os quadros por segundo; `?svg=1` volta o fundo para o desenho antigo, para comparar no mesmo aparelho.
-Testes de algo que só existe na beta começam com `test.skip(process.env.PAGINA !== "/beta/", ...)`. Quando a beta é aprovada, rode `python3 fonte/build.py oficial` (gera `index.html`, `picos/` e `bomjesus/`), confira `audio/` e `fonts/` e apague essas linhas.
+## Sem versão beta
+Desde 15/12/2026 as mudanças vão direto para o site, sempre com `npm test` passando. Os endereços antigos em `/beta/` só redirecionam para o site.
+Chaves de teste: `?fps=1` mostra os quadros por segundo; `?svg=1` volta o fundo para o desenho antigo, para comparar no mesmo aparelho.
 
 ## Campi
 Cada campus é uma página com os mesmos códigos e dados próprios: Teresina em `index.html`, Picos em `picos/index.html` e Bom Jesus em `bomjesus/index.html`. Floriano ainda aparece como "em breve".

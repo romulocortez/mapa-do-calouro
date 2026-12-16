@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { RAIZ } from "./_regras.mjs";
 
-const PAGINAS = ["index.html", "picos/index.html", "beta/index.html", "beta/picos/index.html"]
+const PAGINAS = ["index.html", "picos/index.html", "bomjesus/index.html"]
   .filter(p => existsSync(join(RAIZ, p)));
 
 // endereços externos em atributos e CSS que o navegador busca sozinho ao abrir a página
