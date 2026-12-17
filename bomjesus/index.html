@@ -2256,7 +2256,7 @@ let inFocus = null, selIndoor = null;
 for (const b of INDOOR){ IN_BY.set(b.id, b); IN_FLOOR[b.id] = b.dflt; for (const r of b.rooms) r.bid = b.id; }
 const pd = p => "M" + p.map(q => q[0].toFixed(2) + " " + q[1].toFixed(2)).join(" L") + " Z";
 const floorName = (b, f) => (b.floors.find(x => x.id === f) || {}).nome || f;
-const IN_KIND = {s:"SALA DE AULA", l:"LABORATÓRIO", a:"ADMINISTRAÇÃO", n:"NÚCLEO", w:"BANHEIROS", x:"SALA"};
+const IN_KIND = {s:"SALA DE AULA", l:"LABORATÓRIO", a:"ADMINISTRAÇÃO", n:"NÚCLEO", w:"BANHEIROS", x:"SALA", e:"ESPAÇO"};
 function renderIndoorB(b){
   if (b.g) b.g.remove();
   const g = b.g = el("g",{class:"in-b" + (inFocus === b ? " focus" : "")});
@@ -2271,7 +2271,7 @@ function renderIndoorB(b){
     if (r.f !== f) continue;
     const rg = el("g",{class:`in-r k-${r.k}` + (r.aprox ? " aprox" : "") + (selIndoor === r ? " sel" : "")}, g);
     el("path",{class:"in-p", d:pd(r.p)}, rg);
-    let t = null; if (r.lbl){ t = el("text",{class:"in-t"}, rg); t.textContent = r.lbl; }
+    let t = null; if (r.lbl && !r.place){ t = el("text",{class:"in-t"}, rg); t.textContent = r.lbl; }   // r.place: o nome já aparece como lugar do mapa
     if (r.k !== "x" && r.k !== "w") rg.addEventListener("click", ev => { if (moved || justPlaced) return; ev.stopPropagation(); selectIndoor(r, b, false); });
     b.items.push({r, t});
   }
@@ -2390,7 +2390,7 @@ function showIndoorBlock(b){
   const c = h("div","card");
   c.append(h("div","k","PRÉDIO · " + (b.centro === "CT" ? "CENTRO DE TECNOLOGIA" : b.centro)), h("h4", null, b.nome));
   c.appendChild(h("p", null, b.note));
-  const names = r => r.k === "s" ? r.lbl : r.k === "n" ? "NES (616 e 617)" : r.n.replace(/^Laboratório de /, "Lab. de ");
+  const names = r => r.k === "s" || r.lblCurto ? r.lbl : r.k === "n" ? "NES (616 e 617)" : r.n.replace(/^Laboratório de /, "Lab. de ");
   for (const f of b.floors){
     const rs = b.rooms.filter(r => r.f === f.id && r.k !== "x" && r.k !== "w" && !r.in);
     const p = h("p","fl-list"); const bt = h("button","fl-go", f.nome);
@@ -2407,7 +2407,7 @@ function showIndoorBlock(b){
 function searchIndoor(nq, toks, q){
   const out = [];
   for (const b of INDOOR) for (const r of b.rooms){
-    if (r.k === "x" || r.k === "w") continue;
+    if (r.k === "x" || r.k === "w" || r.place) continue;   // r.place: o lugar já aparece na busca pelo cartão do lugar
     const hay = norm([r.n, r.lbl, b.nome, b.short, floorName(b, r.f), r.k === "s" ? "sala de aula" : ""].join(" ")), hk = hay.replace(/ /g,"");
     if (!toks.every(t => hay.includes(t) || hk.includes(t))) continue;
     const exact = nkey(r.lbl) === nkey(q) || nkey(r.n) === nkey(q);
