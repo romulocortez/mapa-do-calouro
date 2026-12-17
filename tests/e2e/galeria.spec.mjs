@@ -8,6 +8,9 @@ test("buscar NINTEC mostra o nome completo e a galeria", async ({ page }) => {
   await expect(page.locator("#placeCard")).toContainText("Núcleo de Inovação e Transferência de Tecnologia");
   await expect(page.locator("#placeCard")).toContainText(/galeria do cine teatro/i);
   await expect(page.locator("#placeCard button", { hasText: "Como chegar" })).toBeVisible();
+  // prédio sem centro: a linha do andar não termina com " ·" solto
+  await expect(page.locator("#placeCard p").first()).toHaveText("Térreo");
+  await expect(page.locator("#placeCard")).toContainText("fotos e descrição do coordenador");
 });
 
 test("os espaços da galeria seguem do Cine Teatro (sul) até o RU II (norte)", async ({ page }) => {

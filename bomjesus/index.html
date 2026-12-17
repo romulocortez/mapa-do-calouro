@@ -2372,10 +2372,10 @@ function selectIndoor(r, b, focus){
   if (focus) focusIndoor(r.c[0], r.c[1]); const box = $("placeCard"); box.replaceChildren();
   const c = h("div","card");
   c.append(h("div","k", `${IN_KIND[r.k] || "SALA"} · ${b.nome.toUpperCase()}`), h("h4", null, r.k === "n" ? "NES · térreo do Bloco 06" : r.n));
-  c.appendChild(h("p", null, `${floorName(b, r.f)} · ${b.centro === "CT" ? "Centro de Tecnologia" : b.centro}`));
+  c.appendChild(h("p", null, [floorName(b, r.f), b.centro === "CT" ? "Centro de Tecnologia" : b.centro].filter(Boolean).join(" · ")));
   if (r.info) c.appendChild(h("p", null, r.info));
   if (r.in) c.appendChild(h("p", null, `Fica dentro do ${r.in}, no térreo do ${b.short}.`));
-  c.appendChild(h("p","muted", r.aprox ? `A ordem das salas segue o diagrama ${b.centro === "CT" ? "do CT" : "enviado pela comunidade"}; o tamanho de cada sala no desenho é estimado.`
+  c.appendChild(h("p","muted", r.aprox && b.aproxTxt ? b.aproxTxt : r.aprox ? `A ordem das salas segue o diagrama ${b.centro === "CT" ? "do CT" : "enviado pela comunidade"}; o tamanho de cada sala no desenho é estimado.`
     : "Desenho esquemático, feito a partir da distribuição das salas por andar."));
   if (here()) c.appendChild(h("p","muted", `Daqui até lá: ${walkTxt(dist(here(), {x:r.c[0], y:r.c[1]}))}, em linha reta.`));
   const row = h("div","row");

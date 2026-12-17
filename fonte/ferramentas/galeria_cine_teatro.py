@@ -45,7 +45,7 @@ poly = [[1382.1, 976.6], [1372.9, 1040.2], [1420.6, 1047.1], [1396.4, 1215.1], [
 gal = {"id": "gal", "nome": "Galeria do Cine Teatro à Biblioteca Central", "short": "Galeria do Cine Teatro", "centro": "", "ang": 8.2,
        "poly": poly, "c": cen(poly), "wl": [1396.4, 1215.1], "floors": [{"id": "T", "nome": "Térreo"}], "dflt": "T",
        "note": "Do Cine Teatro, ao sul, até a Biblioteca Central, ao norte, sob a mesma cobertura; as salas ficam do lado oeste e a passagem coberta do lado leste. Tamanhos aproximados.",
-       "src": "descrição do coordenador do projeto (dez/2026)", "rooms": rooms}
+       "src": "descrição do coordenador do projeto (dez/2026)", "aproxTxt": "A ordem dos espaços segue fotos e descrição do coordenador do projeto; o tamanho de cada um no desenho é estimado.", "rooms": rooms}
 p = os.path.join(D, "indoor.json"); I = [b for b in json.load(open(p, encoding="utf-8")) if b["id"] != "gal"] + [gal]
 open(p, "w", encoding="utf-8").write(json.dumps(I, ensure_ascii=False, separators=(",", ":")))
 p = os.path.join(D, "named.json"); N = json.load(open(p, encoding="utf-8"))
